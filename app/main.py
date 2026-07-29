@@ -1,8 +1,8 @@
 """
-FastAPI application entry point.
+Ponto de entrada da aplicação FastAPI.
 
-Responsible for creating the FastAPI app instance, registering routers,
-and configuring application-level middleware and lifecycle events.
+Responsável por criar a instância do app FastAPI, registrar os routers,
+e configurar o middleware e os eventos de ciclo de vida da aplicação.
 """
 
 from fastapi import FastAPI
@@ -13,12 +13,12 @@ from app.api.routes.sales import router as sales_router
 
 app = FastAPI(
     title="Data Intelligence API",
-    description="Translates natural language questions into SQL queries, "
-    "executes them against a sales database, and returns analytical results.",
+    description="Traduz perguntas em linguagem natural para consultas SQL, "
+    "executa essas consultas em um banco de dados de vendas e retorna resultados analíticos.",
     version="1.0.0",
 )
 
-# CORS configuration — allow the Next.js frontend during development.
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -30,5 +30,5 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Register routers.
+
 app.include_router(sales_router, prefix="/api", tags=["Query"])

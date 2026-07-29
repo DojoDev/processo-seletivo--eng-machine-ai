@@ -10,7 +10,7 @@ from google import genai
 
 from app.domain.ports.ai_service import AIService
 
-# Prompt de sistema que instrui o Gemini a atuar como gerador de SQL.
+
 _SQL_SYSTEM_PROMPT = """Você é um assistente especialista em SQL para um banco de dados SQLite de vendas.
 
 Regras obrigatórias:
@@ -26,7 +26,6 @@ Schema do banco de dados:
 {schema}
 """
 
-# Prompt de sistema para gerar resumos em linguagem natural.
 _SUMMARY_SYSTEM_PROMPT = """Você é um analista de dados que responde perguntas de negócio.
 
 Regras:
@@ -74,7 +73,7 @@ class GeminiService(AIService):
         Formata os dados como uma tabela simples e pede ao Gemini para
         produzir uma resposta analítica concisa em português.
         """
-        # Formata os dados como uma tabela legível para o prompt.
+        
         if not rows:
             data_text = "Nenhum resultado encontrado."
         else:
